@@ -1,0 +1,19 @@
+MAIN	share_cognitive_down	No	ours 0.3041	printed 0.22	FAIL	band out, rounding differs	Figure 6 bar label and text p.15
+MAIN	share_manual_down	No	ours 0.3047	printed 0.22	FAIL	band out, rounding differs	Figure 6 bar label (rendered figure) p.15
+MAIN	share_cognitive_down	Yes	ours 0.3981	printed 0.39	FAIL	band in, rounding differs	Figure 6 bar label and text p.15
+MAIN	share_manual_down	Yes	ours 0.3492	printed 0.29	FAIL	band out, rounding differs	Figure 6 bar label and text p.15
+side	incidence	No	ours 0.5606	printed 0.58	FAIL	band in, rounding differs	Figure 6 and Table 5 p.19
+side	incidence	Yes	ours 0.6166	printed 0.61	FAIL	band in, rounding differs	Figure 6 and Table 5 p.19
+side	share_wage_up	No	ours 0.5640	printed 0.6	FAIL	band out, rounding differs	Figure 6 bar label p.15
+side	share_wage_up	Yes	ours 0.7259	printed 0.76	FAIL	band out, rounding differs	Figure 6 and text p.15
+side	count_all	No	ours 25775652.0000	printed 22681874.0	FAIL	band out, rounding same	Table 5 p.19
+side	count_all	Yes	ours 1154243.0000	printed 1080810.0	FAIL	band out, rounding same	Table 5 p.19
+side	pct_with_index	No	ours 0.0114	printed 0.007	FAIL	band out, rounding differs	Table 5 p.19 (0.7%)
+side	pct_with_index	Yes	ours 0.1570	printed 0.076	FAIL	band out, rounding differs	Table 5 p.19 (7.6%)
+side	intensity	No	ours 0.1321	printed 0.07	FAIL	band out, rounding differs	Table 5 p.19
+side	intensity	Yes	ours 0.1661	printed 0.1	FAIL	band out, rounding differs	Table 5 p.19
+side	mean_In	No	ours 0.0381	printed 0.04	FAIL	band out, rounding same	Table 5 p.19
+side	mean_In	Yes	ours 0.0697	printed 0.06	FAIL	band out, rounding differs	Table 5 p.19
+side	mean_IW	No	ours 0.0829	printed 0.1	FAIL	band out, rounding differs	Table 5 p.19
+side	mean_IW	Yes	ours 0.1688	printed 0.17	PASS	band in, rounding same	Table 5 p.19
+MAIN SHARES MATCHED: 0 of 4 -> MISS

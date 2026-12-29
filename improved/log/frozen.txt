@@ -1,0 +1,104 @@
+Frozen note, study 1185: "Did US Worker Retraining Reduce Participant Automation Exposure?" (Jacobs and Canedy, arXiv 2605.03767v1, 2026)
+Clock (from `date`, before any value of the chain was computed): Tue Dec 29 07:55:24 PST 2026
+
+1. MAIN NUMBER AND PLACE
+Figure 6 (page 15): positive outcomes by subcomponent of the index, for the cohorts without and with formal training (title paraphrased in the public copy).
+The four shares that carry the level: share of index-calculable participation periods whose routine task intensity FELL
+(a positive contribution of the RTI subcomponent), by cohort:
+  No formal training: routine cognitive 0.22, routine manual 0.22 (the second read from the bar label of the rendered figure)
+  Formal training:    routine cognitive 0.39, routine manual 0.29
+Text, page 15 (paraphrased in the public copy): the share whose work became less routine rises from 0.22 without training
+to 0.39 (routine cognitive) and 0.29 (routine manual) with training.
+Side numbers (reported, do not carry the level): Figure 6 incidence bars 0.58 / 0.61 and wage-change bars 0.60 / 0.76;
+Table 5 (page 19) counts 22,681,874 (No) and 1,080,810 (Yes), "% w/ Index" 0.7% and 7.6%, In 0.04/0.06, IW 0.10/0.17,
+IC 0.01/0.02, IM 0.01/0.06, intensity 0.07/0.10; Appendix A.2.2 calculable n = 229,966; Section 3 "approximately 23 million".
+
+2. MATCH RULE (the brief's full words)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a
+wrong variant or "no effect", it must round to the printed digits. Both conditions hold together. A number that rounds to the
+printed one but lies outside the 4 percent band is a miss.
+All four shares have two digits, so each must round to its printed value (0.22, 0.22, 0.39, 0.29) and lie within 4 percent of it.
+How many must match: ALL FOUR. Fewer than four is a miss (level 5). Side numbers are reported as match or miss and do not move
+the level.
+Level on a match: 7. The participant records are the Labor Department's own published individual records (raw public data);
+the task scores are another paper's published input, used unchanged from its file (a value taken from another source stands as
+printed); every step from records to shares is our code. Level on a miss: 5.
+
+3. INPUTS (addresses, releases)
+- WIOA Performance Records Public Use Files (PIRL), Q4 annual file of program years 2017 to 2023, from
+  https://www.dol.gov/agencies/eta/performance/results-archive (links of 29 Dec 2026):
+  WIOAPerformanceRecords_PY2017Q4_Public_csv.gz ... PY2022Q4 (csv.gz) and WIOAPerformanceRecords_PY2023Q4_PUBLIC.csv.
+  Names, sizes, sha256 in inputs/SOURCES.tsv. Record layouts PY2017Q4 to PY2023Q4 (PDF) from the same page.
+  The paper's window ends at PY2024 Q3; the PY2024 Q3 file is no longer on the site and the PY2024 Q4 file covers exits to
+  June 2025, outside the window. The seven Q4 files are used (each file holds exiters of about two and a half years).
+- Task scores: onet-soc.dta inside task-construct.zip, "Task measure construction" link of the data archive page of
+  D. Acemoglu (economics.mit.edu/people/faculty/daron-acemoglu/data-archive; the link goes to a Dropbox file of the archive),
+  the file the paper names in its footnote 3. Columns used: onetsoccode, r_cog, r_man.
+- CPI: FRED series CPIAUCNS, annual average (fq=Annual, fam=avg), CPI-U all items, U.S. city average, not seasonally adjusted,
+  units index 1982-84=100, release "Consumer Price Index" (BLS). Not revised, so no vintage issue. Rebased to 2010 = 1.
+  Fetched 29 Dec 2026, inputs/CPIAUCNS_annual.csv.
+
+4. SAMPLE RULES (Section 3, page 3)
+- Union of the seven files. Column names normalized (spaces and hyphens removed). Calculated items: PY2022 and PY2023 files
+  name them CALC40xx, PY2017 to PY2021 files PIRL30xx: state 4000/3000, reportable individual 4006/3006, served by adult,
+  dislocated worker, youth, DWG, Wagner-Peyser 4001-4005/3001-3005, race single response 4020/3023, age 4039/3042, program
+  year of exit 4040/3043.
+- Drop reportable individuals (flag == 1). Drop records with a blank exit date (PIRL 901).
+- One record per participation period: key (state, encrypted ID PIRL 100, exit date PIRL 901). A period present in several
+  files keeps the record of the LATEST file (wage outcomes arrive with a lag and later files are more complete).
+  If the encrypted ID is not stable across files, duplicates will remain; this is reported from the count, not repaired.
+- Training cohort: "Yes" when PIRL 1300 == 1, else "No" (0 or blank).
+
+5. OCCUPATION AND TASK SCORES (the step the paper leaves open)
+- Pre-program occupation: PIRL 403. Post-program occupation: the first non-blank of PIRL 1610, 1612, 1613 (closest to the
+  exit, as "temporally closest to the participation window", page 3). Codes are 6 digits; blank or 000000 is missing.
+- Readings of how the codes meet the task file:
+  (a) exact 6-digit match of the file's code to onetsoccode; unmatched codes (group codes with trailing zeros, codes absent
+      from the list) are missing.
+  (b) as (a), then codes still unmatched take the socwt-weighted mean of the task file's codes in the same 5-digit broad
+      group, then 3-digit minor group.
+  (c) crosswalk 2018 SOC -> 2010 SOC -> 2000 SOC with the BLS crosswalks before the match.
+  FROZEN: (a). Reason: every layout (PY2017 to PY2023) says the published codes "were cross walked to the O*Net 10.0 code",
+  and O*NET 10.0 uses the SOC 2000 base, the same base as onet-soc.dta, so codes meet without a crosswalk; the paper's
+  "2018 SOC structure" is named for occupational attributes, not for the task merge. (c) needs bls.gov files that refuse
+  scripts and is not run. (b) is run only after the result, as a diagnostic.
+- The two codes listed twice in onet-soc.dta (191099, 259099) carry identical values; one row each is kept.
+
+6. WAGES (Appendix A.1, eq. 1-4, footnote 8)
+- Pre quarters PIRL 1700, 1701, 1702 (3rd, 2nd, 1st quarter before the participation quarter); post quarters PIRL 1703-1706
+  (1st to 4th quarter after the exit quarter). Blank = missing and ignored; 0 is a value.
+- Each quarter deflated by the annual CPI of its own calendar year (2010 = 1). Participation quarter = calendar quarter of
+  PIRL 900; exit quarter = calendar quarter of PIRL 901.
+- Mean of the non-missing deflated quarters, then inverse hyperbolic sine. Winsorized at the 1st and 99th percentiles of the
+  joint set of pre and post values of the calculable periods, then min-max normalized on that joint set; IW = post - pre.
+
+7. CALCULABLE PERIOD (occupation formulation)
+Pre wage mean defined (at least one non-blank pre quarter), post wage mean defined, pre code matched, post code matched.
+
+8. RTI SUBCOMPONENTS AND POSITIVE CONTRIBUTIONS (eq. 5, 10, 12, footnote 9)
+- rC = r_cog, rM = r_man of the matched code. Winsorized at 1st/99th percentiles of the joint pre and post set of the
+  calculable periods, min-max normalized; IC = post - pre, IM = post - pre.
+- In = 0.5 IW - 0.25 IC - 0.25 IM. Positive contribution: IW > 0 (wage bar), IC < 0 (cognitive bar), IM < 0 (manual bar),
+  In > 0 (incidence bar). Strict inequalities; a period with no change is not positive.
+
+9. WEIGHTS (Appendix A.2.2, eq. 13-14) and the formulation of Figure 6
+Figure 6 does not name its weighting. FROZEN: stabilized inverse probability weights of the occupation formulation, because
+the figure's incidence bars (0.58, 0.61) are the incidences of Table 5, "Received Formal Training (Occupation IPW)".
+Propensity: logistic regression of calculable (0/1) over the whole deduplicated sample on sex (PIRL 201), race single response,
+highest educational level (PIRL 408), employment status at entry (PIRL 400), funding stream, program year of exit, age, low
+income (PIRL 802), received training (PIRL 1300). Categorical: mode imputation, one-hot (first level dropped). Age: median
+imputation, standardized. Funding stream: the five served-by indicators as five binary variables (the paper's single
+five-level category has no stated rule for people served by several streams). The fit runs on the table of distinct covariate
+cells with counts (the same likelihood). Weight = P(C=1) / p_hat. Share = sum of weights of positive periods / sum of weights,
+within cohort, among calculable periods. Unweighted shares: diagnostic only, after the result.
+
+10. PLANTED ERRORS THAT MUST FAIL (each run as a switch, compared with the frozen match rule and the internal checks)
+- P1 wrong sample filter: shares computed over all periods of the cohort, not only calculable ones.
+- P2 wrong occupation match key: the file's code is merged on the task file's Census code (occ2000) instead of onetsoccode.
+- P2b wrong match: pre and post codes swapped when task scores are attached.
+- P3 wrong weight: weight = p_hat instead of P(C=1)/p_hat.
+
+11. WHAT I HAD SEEN BEFORE FREEZING
+The paper's text and rendered Figure 6 (all printed numbers above); the record layouts; the column names of each file; the
+value patterns of 674 records at the head of the PY2023 file (codes, wage blanks and zeros, one state). No share, count or
+weight of the chain.

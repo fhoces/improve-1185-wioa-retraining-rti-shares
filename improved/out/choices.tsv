@@ -1,0 +1,16 @@
+choice	option taken	place in the paper	other readings
+files	seven Q4 annual public use files, PY2017 to PY2023	Section 3, p.3 ("PY 2017, Quarter 4 through PY 2024, Quarter 3")	PY2024 Q3 file no longer published; PY2024 Q4 outside the window
+reportable individuals	dropped (calculated flag = 1)	Section 3, p.3	none
+no exit date	dropped (blank PIRL 901)	Section 3, p.3	none
+one record per period	key state + encrypted ID + exit date; latest file kept	Section 3, p.3 ("each distinct period of participation")	earliest file
+training cohort	PIRL 1300 = 1; else No	Table 5, p.19; Figure 6	none
+pre occupation	PIRL 403	Section 3, p.3-4	none (one field)
+post occupation	first non-blank of PIRL 1610, 1612, 1613	Section 3, p.3 ("temporally closest")	latest of the three
+occupation match	exact 6-digit code to onetsoccode of onet-soc.dta	footnote 3, p.4; not described	(b) group means for codes the list lacks (diagnostic); (c) SOC crosswalks (not run, bls.gov)
+wage quarters	PIRL 1700-1702 pre, 1703-1706 post; blank missing, 0 a value	Appendix A.1, eq. 1-2	zeros as missing
+deflator	annual CPI-U (FRED CPIAUCNS), each quarter by its calendar year, 2010 = 1	Section 3, p.4	deflate the mean by entry or exit year
+winsorizing	1st and 99th percentiles of the joint pre and post set of calculable periods	footnote 8 and 9, p.27-28	separate pre and post sets
+positive contribution	IW > 0, IC < 0, IM < 0, In > 0 (strict)	eq. 12 and Figure 6, p.15, p.30	weak inequalities
+weights	stabilized IPW of calculability, logit on the listed covariates	Appendix A.2.2, eq. 13; Table 5 "Occupation IPW"	unweighted (diagnostic)
+funding stream in the logit	five served-by indicators	Appendix A.2.2 (single five-level category, rule not stated)	one category by a priority rule
+file format	PY2021 calculated items named PIRL40xx; PY2022 header glues CALC4041 and REPORT_QUARTER (split)	none (data handling)	none

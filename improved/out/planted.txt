@@ -1,0 +1,4 @@
+plant_P1	CAUGHT	share_cognitive_down/No 0.24->0.00; share_manual_down/No 0.24->0.00; share_cognitive_down/Yes 0.39->0.03; share_manual_down/Yes 0.30->0.02
+plant_P2	CAUGHT	run stopped, no shares
+plant_P2b	CAUGHT	share_cognitive_down/No 0.24->0.27; share_manual_down/No 0.24->0.27; share_cognitive_down/Yes 0.39->0.40; share_manual_down/Yes 0.30->0.49
+plant_P3	CAUGHT	share_cognitive_down/No 0.24->0.25; share_manual_down/No 0.24->0.25; share_cognitive_down/Yes 0.39->0.40; share_manual_down/Yes 0.30->0.29

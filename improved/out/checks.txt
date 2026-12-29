@@ -1,0 +1,34 @@
+MAIN	share_cognitive_down	No	ours 0.2399	printed 0.22	FAIL	band out, rounding differs	Figure 6 bar label and text p.15
+MAIN	share_manual_down	No	ours 0.2390	printed 0.22	FAIL	band out, rounding differs	Figure 6 bar label (rendered figure) p.15
+MAIN	share_cognitive_down	Yes	ours 0.3861	printed 0.39	PASS	band in, rounding same	Figure 6 bar label and text p.15
+MAIN	share_manual_down	Yes	ours 0.2972	printed 0.29	FAIL	band in, rounding differs	Figure 6 bar label and text p.15
+side	incidence	No	ours 0.5581	printed 0.58	FAIL	band in, rounding differs	Figure 6 and Table 5 p.19
+side	incidence	Yes	ours 0.6003	printed 0.61	FAIL	band in, rounding differs	Figure 6 and Table 5 p.19
+side	share_wage_up	No	ours 0.5687	printed 0.6	FAIL	band out, rounding differs	Figure 6 bar label p.15
+side	share_wage_up	Yes	ours 0.7216	printed 0.76	FAIL	band out, rounding differs	Figure 6 and text p.15
+side	count_all	No	ours 25775652.0000	printed 22681874.0	FAIL	band out, rounding same	Table 5 p.19
+side	count_all	Yes	ours 1154243.0000	printed 1080810.0	FAIL	band out, rounding same	Table 5 p.19
+side	pct_with_index	No	ours 0.0075	printed 0.007	FAIL	band out, rounding same	Table 5 p.19 (0.7%)
+side	pct_with_index	Yes	ours 0.0824	printed 0.076	FAIL	band out, rounding differs	Table 5 p.19 (7.6%)
+side	intensity	No	ours 0.1376	printed 0.07	FAIL	band out, rounding differs	Table 5 p.19
+side	intensity	Yes	ours 0.1654	printed 0.1	FAIL	band out, rounding differs	Table 5 p.19
+side	mean_In	No	ours 0.0409	printed 0.04	PASS	band in, rounding same	Table 5 p.19
+side	mean_In	Yes	ours 0.0636	printed 0.06	FAIL	band out, rounding same	Table 5 p.19
+side	mean_IW	No	ours 0.0922	printed 0.1	FAIL	band out, rounding differs	Table 5 p.19
+side	mean_IW	Yes	ours 0.1675	printed 0.17	PASS	band in, rounding same	Table 5 p.19
+MAIN SHARES MATCHED: 1 of 4 -> MISS
+
+Planted errors (each must fail the match rule and move a share off the frozen run):
+plant_P1: match-rule check MAIN SHARES MATCHED: 0 of 4 -> MISS
+plant_P2: match-rule check MAIN SHARES MATCHED: 0 of 4 -> MISS
+plant_P2b: match-rule check MAIN SHARES MATCHED: 0 of 4 -> MISS
+plant_P3: match-rule check MAIN SHARES MATCHED: 1 of 4 -> MISS
+plant_P1	CAUGHT	share_cognitive_down/No 0.24->0.00; share_manual_down/No 0.24->0.00; share_cognitive_down/Yes 0.39->0.03; share_manual_down/Yes 0.30->0.02
+plant_P2	CAUGHT	run stopped, no shares
+plant_P2b	CAUGHT	share_cognitive_down/No 0.24->0.27; share_manual_down/No 0.24->0.27; share_cognitive_down/Yes 0.39->0.40; share_manual_down/Yes 0.30->0.49
+plant_P3	CAUGHT	share_cognitive_down/No 0.24->0.25; share_manual_down/No 0.24->0.25; share_cognitive_down/Yes 0.39->0.40; share_manual_down/Yes 0.30->0.29
+
+Diagnostics after the result (not the frozen formulation):
+diag_unweighted: MAIN SHARES MATCHED: 2 of 4 -> MISS
+diag_occ_b: MAIN SHARES MATCHED: 0 of 4 -> MISS
+Clean-copy rerun in a temporary folder (Tue Dec 29 08:28:43 PST 2026): results.tsv identical to out/frozen/results.tsv

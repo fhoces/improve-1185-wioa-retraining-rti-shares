@@ -1,0 +1,19 @@
+measure	cohort	printed	digits	main	place
+share_cognitive_down	No	0.22	2	yes	Figure 6 bar label and text p.15
+share_manual_down	No	0.22	2	yes	Figure 6 bar label (rendered figure) p.15
+share_cognitive_down	Yes	0.39	2	yes	Figure 6 bar label and text p.15
+share_manual_down	Yes	0.29	2	yes	Figure 6 bar label and text p.15
+incidence	No	0.58	2	no	Figure 6 and Table 5 p.19
+incidence	Yes	0.61	2	no	Figure 6 and Table 5 p.19
+share_wage_up	No	0.60	2	no	Figure 6 bar label p.15
+share_wage_up	Yes	0.76	2	no	Figure 6 and text p.15
+count_all	No	22681874	0	no	Table 5 p.19
+count_all	Yes	1080810	0	no	Table 5 p.19
+pct_with_index	No	0.007	3	no	Table 5 p.19 (0.7%)
+pct_with_index	Yes	0.076	3	no	Table 5 p.19 (7.6%)
+intensity	No	0.07	2	no	Table 5 p.19
+intensity	Yes	0.10	2	no	Table 5 p.19
+mean_In	No	0.04	2	no	Table 5 p.19
+mean_In	Yes	0.06	2	no	Table 5 p.19
+mean_IW	No	0.10	2	no	Table 5 p.19
+mean_IW	Yes	0.17	2	no	Table 5 p.19

@@ -1,0 +1,14 @@
+item	value
+records_read	50182215.0
+unique_periods	26929895.0
+calculable	287780.0
+ESS	101925.09036411824
+p_calc	0.010686265208237908
+cells	1100038.0
+rows_py2017.parquet	8493093.0
+rows_py2018.parquet	9754306.0
+rows_py2019.parquet	8470811.0
+rows_py2020.parquet	7046988.0
+rows_py2021.parquet	5904582.0
+rows_py2022.parquet	5102465.0
+rows_py2023.parquet	5409970.0
