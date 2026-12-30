@@ -5,14 +5,14 @@
 | Study | Did US Worker Retraining Reduce Participant Automation Exposure? |
 | Authors | Julian Jacobs and Jordan Canedy, 2026 |
 | Version used | arXiv 2605.03767, version 1 (May 2026), https://arxiv.org/abs/2605.03767 |
-| Census score before | 3 of 7: the method is described in detail, but no code or data by the authors can be opened |
-| Census score after | 5 of 7: the chain runs from public files and the main number misses; mark "our code, from the agency's public records; 1 of 4 shares matches" |
+| Census score before | 2 of 6: the method is described in detail, but no code or data by the authors can be opened |
+| Census score after | 4 of 6: the chain runs from public files and the main number misses; mark "our code, from the agency's public records; 1 of 4 shares matches" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 10.33 dollars at API list prices: 6.53 for the searches, the code and its checks and 3.80 for the second check and this repository |
 
 ## 1. Summary
-The authors published no code or data, so nothing could be run. This improvement downloads the Labor Department's public participant records (seven annual files, about 50 million records), builds the authors' sample, task scores and weights from the paper's text, and computes Figure 6. All four main shares land within 0.02 of the printed values, but by the census project's rule (each must round to the printed two digits and lie within 4 percent) only one matches, so the score is 5.
+The authors published no code or data, so nothing could be run. This improvement downloads the Labor Department's public participant records (seven annual files, about 50 million records), builds the authors' sample, task scores and weights from the paper's text, and computes Figure 6. All four main shares land within 0.02 of the printed values, but by the census project's rule (each must round to the printed two digits and lie within 4 percent) only one matches, so the score is 4.
 
 ## 2. What the authors published
 The paper (arXiv, version 1) and a publication page. No code, no data, no supplement. Places searched on 29 December 2026: the GitHub repository named in a search index, github.com/jcanedy/retrainability-index (still "not found"; the account lists two other repositories); a GitHub search for "retrainability" (no related repository). The census project's earlier searches (23 December 2026) of arXiv, the publisher's page, the authors' pages, Zenodo, Hugging Face and the web found nothing either.
