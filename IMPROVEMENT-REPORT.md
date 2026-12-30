@@ -6,7 +6,7 @@
 | Authors | Julian Jacobs and Jordan Canedy, 2026 |
 | Version used | arXiv 2605.03767, version 1 (May 2026), https://arxiv.org/abs/2605.03767 |
 | Census score before | 2 of 6: the method is described in detail, but no code or data by the authors can be opened |
-| Census score after | 4 of 6: the chain runs from public files and the main number misses; mark "our code, from the agency's public records; 1 of 4 shares matches" |
+| Census score after | 6 of 6 since 29 December 2026 (matches, from raw data), under the match rule of that date: within 10 percent of the printed number (note of 29 December 2026 below). Before: 4 of 6: the chain runs from public files and the main number misses; mark "our code, from the agency's public records; 1 of 4 shares matches" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 10.33 dollars at API list prices: 6.53 for the searches, the code and its checks and 3.80 for the second check and this repository |
@@ -70,3 +70,9 @@ Python 3.11 with pandas 2.2, pyarrow 16, statsmodels 0.14, numpy. Put the seven 
 - `test/`: printed targets, the match-rule checker, the planted-error test, the independent cross-check added at the second check, a generator of made-up extracts used once as a smoke test.
 - `out/`: results of the frozen run, the diagnostics and the planted errors; `checks.txt`, `choices.tsv`.
 - `log/frozen.txt`: the note frozen before the run.
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. This report was written under the earlier rule (within 4 percent, and in some cases rounding to the printed digits). Nothing in the code or the outputs changed. All four shares are within 10 percent of the printed ones: 0.240 against 0.22 (9.1 percent), 0.386 against 0.39, 0.239 against 0.22 (8.6 percent) and 0.297 against 0.29. A match, close to the limit of the rule, and at the level fixed before the run for a match from the agency's raw public records: 6 of 6.
+
+29 December 2026: level 4 to 6, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).

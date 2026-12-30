@@ -4,6 +4,8 @@ arXiv 2605.03767, version 1, May 2026, https://arxiv.org/abs/2605.03767
 
 **What was improved, and how it was checked: see the report, [IMPROVEMENT-REPORT.md](IMPROVEMENT-REPORT.md).**
 
+**Level since 29 December 2026: 6 of 6.** The census project's match rule changed that day to within 10 percent of the printed number, with no rounding condition; see the note of that date at the end of the report. 29 December 2026: level 4 to 6, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).
+
 This repository holds one improvement made by the census of quantitative analyses of AI and the US economy: Python code, written by the
 census project, that rebuilds the paper's Figure 6 (the share of participants whose routine cognitive and routine manual task intensity
 fell, with and without formal training) from the Labor Department's public WIOA participant records and the Acemoglu and Autor task
