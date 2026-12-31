@@ -4,13 +4,16 @@ arXiv 2605.03767, version 1, May 2026, https://arxiv.org/abs/2605.03767
 
 **What was improved, and how it was checked: see the report, [IMPROVEMENT-REPORT.md](IMPROVEMENT-REPORT.md).**
 
-**Level since 29 December 2026: 6 of 6.** The census project's match rule changed that day to within 10 percent of the printed number, with no rounding condition; see the note of that date at the end of the report. 29 December 2026: level 4 to 6, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).
+**Level since 31 December 2026.** The study as published: 2 of 6. With this improvement: 5 of 6. The level with this improvement went from 6 to 5: the task scores come finished from another study and enter only as an input, which counts as processed data, and level 6 needs raw data. See the note of that date at the end of the report.
+
+**29 December 2026.** The level with this improvement went from 4 to 6 of 6. The census project's match rule changed that day to within 10 percent of the printed number, with no rounding condition; see the note of that date at the end of the report. 29 December 2026: level 4 to 6, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).
 
 This repository holds one improvement made by the census of quantitative analyses of AI and the US economy: Python code, written by the
 census project, that rebuilds the paper's Figure 6 (the share of participants whose routine cognitive and routine manual task intensity
 fell, with and without formal training) from the Labor Department's public WIOA participant records and the Acemoglu and Autor task
 scores. Ours are 0.240 and 0.239 without training and 0.386 and 0.297 with training, against the printed 0.22, 0.22, 0.39 and 0.29:
-one of four matches by the census project's rule, so the result is a miss. Everything is in `improved/`. It holds no file of the authors
+all four are within 10 percent, a match under the census project's rule since 29 December 2026 (one of four matched under the
+earlier rule, so the first verdict was a miss). Everything is in `improved/`. It holds no file of the authors
 and no data file of the Labor Department.
 
 ## Where to get the original materials
@@ -33,4 +36,4 @@ subfolder. From `improved/`:
 The first run writes parquet extracts of the needed columns (about 1.3 GB, in `<PIRL folder>/extract/` unless `--extracts` is given);
 later runs reuse them. `--skip-extra` runs only the frozen chain, its check against the printed values and an independent
 recomputation; without it the diagnostics and the planted errors run too. The run ends with exit code 1 because the main result is a
-miss; that is by design. Every step uses at most two threads.
+miss under the rule in force when the code was written; that is by design. Every step uses at most two threads.

@@ -6,13 +6,13 @@
 | Authors | Julian Jacobs and Jordan Canedy, 2026 |
 | Version used | arXiv 2605.03767, version 1 (May 2026), https://arxiv.org/abs/2605.03767 |
 | Census score before | 2 of 6: the method is described in detail, but no code or data by the authors can be opened |
-| Census score after | 6 of 6 since 29 December 2026 (matches, from raw data), under the match rule of that date: within 10 percent of the printed number (note of 29 December 2026 below). Before: 4 of 6: the chain runs from public files and the main number misses; mark "our code, from the agency's public records; 1 of 4 shares matches" |
+| Census score after | 5 of 6 since 31 December 2026: all four shares match under the 10 percent rule; the task scores come finished from another study and enter as an input, which counts as processed data; level 6 needs raw data. Before that date: 6 of 6 since 29 December 2026 (matches, from raw data), under the match rule of that date: within 10 percent of the printed number (note of 29 December 2026 below). Before: 4 of 6: the chain runs from public files and the main number misses; mark "our code, from the agency's public records; 1 of 4 shares matches" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 10.33 dollars at API list prices: 6.53 for the searches, the code and its checks and 3.80 for the second check and this repository |
 
 ## 1. Summary
-The authors published no code or data, so nothing could be run. This improvement downloads the Labor Department's public participant records (seven annual files, about 50 million records), builds the authors' sample, task scores and weights from the paper's text, and computes Figure 6. All four main shares land within 0.02 of the printed values, but by the census project's rule (each must round to the printed two digits and lie within 4 percent) only one matches, so the score is 4.
+The authors published no code or data, so nothing could be run. This improvement downloads the Labor Department's public participant records (seven annual files, about 50 million records), builds the authors' sample, task scores and weights from the paper's text, and computes Figure 6. All four main shares land within 0.02 of the printed values, but by the census project's rule (each must round to the printed two digits and lie within 4 percent) only one matches, so the score was 4. It is 5 of 6 now: see the notes of 29 and 31 December 2026.
 
 ## 2. What the authors published
 The paper (arXiv, version 1) and a publication page. No code, no data, no supplement. Places searched on 29 December 2026: the GitHub repository named in a search index, github.com/jcanedy/retrainability-index (still "not found"; the account lists two other repositories); a GitHub search for "retrainability" (no related repository). The census project's earlier searches (23 December 2026) of arXiv, the publisher's page, the authors' pages, Zenodo, Hugging Face and the web found nothing either.
@@ -76,3 +76,9 @@ Python 3.11 with pandas 2.2, pyarrow 16, statsmodels 0.14, numpy. Put the seven 
 On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. This report was written under the earlier rule (within 4 percent, and in some cases rounding to the printed digits). Nothing in the code or the outputs changed. All four shares are within 10 percent of the printed ones: 0.240 against 0.22 (9.1 percent), 0.386 against 0.39, 0.239 against 0.22 (8.6 percent) and 0.297 against 0.29. A match, close to the limit of the rule, and at the level fixed before the run for a match from the agency's raw public records: 6 of 6.
 
 29 December 2026: level 4 to 6, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).
+
+## Note of 31 December 2026: the level of the study
+
+Some levels of the census changed on this date, after a second assessment of its studies. Nothing in the code or the results of this repository changed. The level with this improvement went from 6 to 5: the task scores come finished from another study and enter only as an input, which counts as processed data, and level 6 needs raw data. The code still starts from the Labor Department's public participant records. The task scores of the occupations come finished from another study (Acemoglu and Autor) and enter only as an input. The working notes (`improved/log/` and `improved/wiki-section.md`) keep the levels of their date, on the scale of 1 to 7 used until 29 December 2026.
+
+31 December 2026: as published 2 of 6, unchanged; with this improvement 6 to 5 of 6.
